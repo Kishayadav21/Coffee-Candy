@@ -51,7 +51,11 @@ export default function OrderSuccess() {
           Order Placed Successfully!
         </h1>
         <p className="text-secondary text-sm max-w-sm mx-auto">
+<<<<<<< HEAD
           Thank you for your purchase. We are preparing your fresh box of premium Candies.
+=======
+          Thank you for your purchase. We are preparing your fresh box of premium Coffee Candies.
+>>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
         </p>
       </motion.div>
 

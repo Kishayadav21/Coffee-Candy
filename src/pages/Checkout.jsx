@@ -120,7 +120,11 @@ export default function Checkout() {
                 </label>
                 <input
                   type="text"
+<<<<<<< HEAD
                   placeholder="Pratyush Kumar"
+=======
+                  placeholder="John Doe"
+>>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
                   className={`w-full bg-brand-bg border rounded-xl py-3 px-4 text-brand-text focus:outline-none focus:ring-1 focus:ring-primary ${
                     errors.fullName ? 'border-red-500' : 'border-accent/30'
                   }`}
@@ -138,7 +142,11 @@ export default function Checkout() {
                 </label>
                 <input
                   type="tel"
+<<<<<<< HEAD
                   placeholder="98765 43210"
+=======
+                  placeholder="9876543210"
+>>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
                   className={`w-full bg-brand-bg border rounded-xl py-3 px-4 text-brand-text focus:outline-none focus:ring-1 focus:ring-primary ${
                     errors.phone ? 'border-red-500' : 'border-accent/30'
                   }`}
@@ -163,7 +171,11 @@ export default function Checkout() {
               </label>
               <input
                 type="email"
+<<<<<<< HEAD
                 placeholder="pratyush@example.com"
+=======
+                placeholder="john@example.com"
+>>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
                 className={`w-full bg-brand-bg border rounded-xl py-3 px-4 text-brand-text focus:outline-none focus:ring-1 focus:ring-primary ${
                   errors.email ? 'border-red-500' : 'border-accent/30'
                 }`}

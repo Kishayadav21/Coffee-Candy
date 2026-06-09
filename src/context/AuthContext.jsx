@@ -26,7 +26,11 @@ export const AuthProvider = ({ children }) => {
         setUser(JSON.parse(storedUser));
       } else {
         // Fallback mock
+<<<<<<< HEAD
         setUser({ phone: '9876543210', name: 'Pratyush Kumar', id: 'usr_default', role: 'user' });
+=======
+        setUser({ phone: '9876543210', id: 'usr_default', role: 'user' });
+>>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
       }
     }
   }, [token]);

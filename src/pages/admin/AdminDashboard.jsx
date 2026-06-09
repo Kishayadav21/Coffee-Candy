@@ -1,6 +1,10 @@
 import React from 'react';
 import { useOrders } from '../../context/OrderContext';
+<<<<<<< HEAD
 import { IndianRupee, ShoppingBag, Truck, BarChart3, Clock, AlertTriangle } from 'lucide-react';
+=======
+import { DollarSign, ShoppingBag, Truck, BarChart3, Clock, AlertTriangle } from 'lucide-react';
+>>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
 import { Link } from 'react-router-dom';
 
 export default function AdminDashboard() {
@@ -26,7 +30,11 @@ export default function AdminDashboard() {
         {/* Metric 1 */}
         <div className="bg-white p-6 rounded-2xl border border-accent/15 shadow-sm flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-green-50 text-green-700 flex items-center justify-center">
+<<<<<<< HEAD
             <IndianRupee className="w-6 h-6" />
+=======
+            <DollarSign className="w-6 h-6" />
+>>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
           </div>
           <div>
             <span className="text-xs text-gray-500 font-bold block uppercase tracking-wider">Total Sales</span>
