@@ -1,10 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../context/CartContext';
-<<<<<<< HEAD
 import { useAuth } from '../context/AuthContext';
-=======
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
 import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -20,15 +17,11 @@ export default function CartDrawer() {
     taxAmount,
     grandTotal
   } = useCart();
-<<<<<<< HEAD
   const { isAuthenticated, openAuthModal } = useAuth();
-=======
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
   const navigate = useNavigate();
 
   const handleCheckoutClick = () => {
     setIsCartOpen(false);
-<<<<<<< HEAD
     if (!isAuthenticated) {
       openAuthModal(() => {
         navigate('/checkout');
@@ -36,9 +29,6 @@ export default function CartDrawer() {
     } else {
       navigate('/checkout');
     }
-=======
-    navigate('/checkout');
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
   };
 
   return (
@@ -89,11 +79,7 @@ export default function CartDrawer() {
                     </div>
                     <h3 className="text-lg font-bold text-primary">Your cart is empty</h3>
                     <p className="text-secondary text-sm max-w-[250px]">
-<<<<<<< HEAD
                       Add some premium candies to start your sweet adventure!
-=======
-                      Add some premium coffee candies to start your flavor adventure!
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
                     </p>
                     <button
                       onClick={() => setIsCartOpen(false)}

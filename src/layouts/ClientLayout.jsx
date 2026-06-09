@@ -40,16 +40,11 @@ export default function ClientLayout() {
       {/* Sticky Header */}
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-smooth ${
-<<<<<<< HEAD
           isScrolled || location.pathname !== '/'
-=======
-          isScrolled 
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
             ? 'glass-nav py-4 shadow-lg' 
             : 'bg-transparent py-6'
         }`}
       >
-<<<<<<< HEAD
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between w-full">
           {/* Left Side: Logo & Navigation */}
           <div className="flex items-center gap-10">
@@ -83,46 +78,6 @@ export default function ClientLayout() {
 
           {/* Right Side: Controls */}
           <div className="hidden md:flex items-center gap-6">
-=======
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <span className="font-serif text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-accent">
-              Coffee Candy
-            </span>
-          </Link>
-
-          {/* Center Links */}
-          <nav className="hidden md:flex items-center gap-8">
-            <button
-              onClick={() => handleNavClick('hero')}
-              className="text-white/80 hover:text-accent font-semibold text-sm transition-colors cursor-pointer"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => handleNavClick('benefits')}
-              className="text-white/80 hover:text-accent font-semibold text-sm transition-colors cursor-pointer"
-            >
-              Benefits
-            </button>
-            <button
-              onClick={() => handleNavClick('reviews')}
-              className="text-white/80 hover:text-accent font-semibold text-sm transition-colors cursor-pointer"
-            >
-              Reviews
-            </button>
-            <button
-              onClick={() => handleNavClick('faq')}
-              className="text-white/80 hover:text-accent font-semibold text-sm transition-colors cursor-pointer"
-            >
-              FAQ
-            </button>
-          </nav>
-
-          {/* Right Controls */}
-          <div className="hidden md:flex items-center gap-4">
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
             <Link
               to="/track-order"
               className="text-white hover:text-accent font-semibold text-sm border border-white/20 hover:border-accent/50 px-4 py-2 rounded-xl transition-all"
@@ -133,11 +88,7 @@ export default function ClientLayout() {
             {/* Cart Button */}
             <button
               onClick={() => setIsCartOpen(true)}
-<<<<<<< HEAD
               className="relative p-2.5 rounded-xl hover:bg-white/10 text-white transition-colors cursor-pointer"
-=======
-              className="relative p-2.5 rounded-xl hover:bg-white/10 text-white transition-colors"
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
             >
               <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
@@ -147,7 +98,6 @@ export default function ClientLayout() {
               )}
             </button>
 
-<<<<<<< HEAD
             {/* Profile & Auth Group */}
             <div className="flex items-center gap-3">
               {/* Profile Icon (Rounded Square, not circular) */}
@@ -202,46 +152,6 @@ export default function ClientLayout() {
             <button
               onClick={() => setIsCartOpen(true)}
               className="relative p-2 rounded-xl hover:bg-white/10 text-white transition-colors cursor-pointer"
-=======
-            {/* Auth Link */}
-            {isAuthenticated ? (
-              <div className="flex items-center gap-2">
-                {user?.role === 'admin' ? (
-                  <Link
-                    to="/admin"
-                    className="bg-accent hover:bg-white text-primary font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-xl transition-all shadow-md"
-                  >
-                    Admin Panel
-                  </Link>
-                ) : (
-                  <span className="text-white/70 text-xs font-semibold mr-1">
-                    {user?.phone}
-                  </span>
-                )}
-                <button
-                  onClick={logout}
-                  className="p-2.5 rounded-xl hover:bg-red-900/20 text-red-400 transition-colors"
-                  title="Logout"
-                >
-                  <LogOut className="w-5 h-5" />
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => openAuthModal()}
-                className="bg-white hover:bg-accent hover:text-primary text-primary px-5 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all"
-              >
-                Login
-              </button>
-            )}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-3 md:hidden">
-            <button
-              onClick={() => setIsCartOpen(true)}
-              className="relative p-2 rounded-xl hover:bg-white/10 text-white transition-colors"
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
             >
               <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
@@ -252,11 +162,7 @@ export default function ClientLayout() {
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-<<<<<<< HEAD
               className="p-2 rounded-xl hover:bg-white/10 text-white transition-colors cursor-pointer"
-=======
-              className="p-2 rounded-xl hover:bg-white/10 text-white transition-colors"
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -266,7 +172,6 @@ export default function ClientLayout() {
         {/* Mobile Navigation Dropdown */}
         {mobileMenuOpen && (
           <div className="md:hidden glass-nav absolute top-full inset-x-0 py-6 px-6 space-y-4 border-t border-white/10 shadow-xl">
-<<<<<<< HEAD
             {/* Mobile Profile View */}
             <div className="flex items-center gap-3 pb-3 border-b border-white/10">
               <div 
@@ -289,8 +194,6 @@ export default function ClientLayout() {
               </span>
             </div>
 
-=======
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
             <button
               onClick={() => handleNavClick('hero')}
               className="block w-full text-left text-white/95 font-semibold text-base py-2"
@@ -301,17 +204,7 @@ export default function ClientLayout() {
               onClick={() => handleNavClick('benefits')}
               className="block w-full text-left text-white/95 font-semibold text-base py-2"
             >
-<<<<<<< HEAD
               Products
-=======
-              Benefits
-            </button>
-            <button
-              onClick={() => handleNavClick('reviews')}
-              className="block w-full text-left text-white/95 font-semibold text-base py-2"
-            >
-              Reviews
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
             </button>
             <button
               onClick={() => handleNavClick('faq')}
@@ -319,10 +212,7 @@ export default function ClientLayout() {
             >
               FAQ
             </button>
-<<<<<<< HEAD
             
-=======
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
             <div className="border-t border-white/10 my-4 pt-4 flex flex-col gap-3">
               <Link
                 to="/track-order"
@@ -358,11 +248,7 @@ export default function ClientLayout() {
                     setMobileMenuOpen(false);
                     openAuthModal();
                   }}
-<<<<<<< HEAD
                   className="w-full bg-accent text-primary py-2.5 rounded-xl font-bold"
-=======
-                  className="w-full bg-white text-primary py-2.5 rounded-xl font-bold"
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
                 >
                   Login
                 </button>
@@ -384,11 +270,7 @@ export default function ClientLayout() {
           <div className="space-y-4">
             <h3 className="font-serif text-2xl font-bold text-accent">Coffee Candy</h3>
             <p className="text-white/60 text-sm max-w-xs leading-relaxed">
-<<<<<<< HEAD
               Experience the authentic flavor of premium coffee delights anytime, anywhere. Pocket-sized luxury candies.
-=======
-              Experience the authentic flavor of freshly brewed rich coffee anytime, anywhere. Pocket-sized luxury candies.
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
             </p>
           </div>
 

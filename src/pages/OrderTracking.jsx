@@ -1,15 +1,8 @@
 import React, { useState, useEffect } from 'react';
-<<<<<<< HEAD
 import { useSearchParams } from 'react-router-dom';
 import { useOrders } from '../context/OrderContext';
 import { apiService } from '../services/apiService';
 import { Search, Loader2, Package, MapPin, Calendar, ShoppingBag } from 'lucide-react';
-=======
-import { useSearchParams, Link } from 'react-router-dom';
-import { useOrders } from '../context/OrderContext';
-import { apiService } from '../services/apiService';
-import { Search, Loader2, Package, MapPin, Calendar, Clock, ShoppingBag, ArrowRight } from 'lucide-react';
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
 import { useToast } from '../context/ToastContext';
 
 export default function OrderTracking() {
@@ -24,28 +17,11 @@ export default function OrderTracking() {
   const stages = [
     { label: 'Order Placed', desc: 'We have received your order request' },
     { label: 'Packed', desc: 'Items checked, wrapped, and sealed in catalog' },
-<<<<<<< HEAD
     { label: 'Shipped', desc: 'Dispatched from our confectionery facility' },
     { label: 'Out For Delivery', desc: 'Courier partner is carrying to your door' },
     { label: 'Delivered', desc: 'Sweet premium candy delivered safely' }
   ];
 
-=======
-    { label: 'Shipped', desc: 'Dispatched from our roasting facility' },
-    { label: 'Out For Delivery', desc: 'Courier partner is carrying to your door' },
-    { label: 'Delivered', desc: 'Sweet coffee candy delivered safely' }
-  ];
-
-  // Auto-search if Order ID is in URL params
-  useEffect(() => {
-    const queryId = searchParams.get('id');
-    if (queryId) {
-      setOrderIdInput(queryId);
-      triggerTrack(queryId);
-    }
-  }, [searchParams]);
-
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
   const triggerTrack = async (idToQuery) => {
     if (!idToQuery) return;
     setIsSearching(true);
@@ -65,7 +41,6 @@ export default function OrderTracking() {
     }
   };
 
-<<<<<<< HEAD
   // Auto-search if Order ID is in URL params
   useEffect(() => {
     const queryId = searchParams.get('id');
@@ -75,8 +50,6 @@ export default function OrderTracking() {
     }
   }, [searchParams]);
 
-=======
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     if (!orderIdInput.trim()) {
@@ -103,11 +76,7 @@ export default function OrderTracking() {
         </span>
         <h1 className="font-serif text-3xl md:text-4xl font-bold text-primary">Track Your Order</h1>
         <p className="text-secondary text-sm max-w-xs mx-auto">
-<<<<<<< HEAD
           Enter your unique Candy Order ID below to view delivery milestones.
-=======
-          Enter your unique Coffee Candy Order ID below to view delivery milestones.
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
         </p>
       </div>
 
@@ -179,10 +148,6 @@ export default function OrderTracking() {
             {stages.map((stage, idx) => {
               const isCompleted = idx < activeIndex;
               const isActive = idx === activeIndex;
-<<<<<<< HEAD
-=======
-              const isFuture = idx > activeIndex;
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
 
               return (
                 <div key={idx} className="relative flex gap-6 text-left">

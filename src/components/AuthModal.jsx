@@ -188,7 +188,6 @@ export default function AuthModal() {
                     <Lock className="absolute right-4 top-1/2 -translate-y-1/2 text-secondary w-5 h-5" />
                   </div>
                   <p className="text-xs text-gray-500 mt-2 text-center">
-<<<<<<< HEAD
                     {phone === '9999999999' ? (
                       <>Enter <code className="bg-primary/10 text-primary px-1.5 py-0.5 rounded font-mono font-bold">000000</code> to proceed (Admin Password)</>
                     ) : phone === '8888888888' || phone === '7777777777' ? (
@@ -196,9 +195,6 @@ export default function AuthModal() {
                     ) : (
                       <>Enter <code className="bg-primary/10 text-primary px-1.5 py-0.5 rounded font-mono font-bold">123456</code> to proceed</>
                     )}
-=======
-                    Enter <code className="bg-primary/10 text-primary px-1.5 py-0.5 rounded font-mono font-bold">123456</code> to proceed
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
                   </p>
                 </div>
 

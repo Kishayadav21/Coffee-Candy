@@ -13,16 +13,11 @@ export const useOrders = () => {
 const DEFAULT_PRODUCTS = [
   {
     id: 'prod_1',
-<<<<<<< HEAD
     name: 'Ritz Coffee Candy Box',
-=======
-    name: 'Coffee Candy Premium Box',
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
     price: 399,
     mrp: 500,
     rating: 4.95,
     reviewsCount: 412,
-<<<<<<< HEAD
     image: '/flagship_candy.png',
     description: 'Experience the authentic, rich taste of premium coffee in a pocket-sized candy. Crafted for coffee lovers, these gourmet sweets are individually wrapped to lock in their bold aroma and delicious flavor, making them the perfect pick-me-up anytime, anywhere.',
     benefits: [
@@ -33,54 +28,6 @@ const DEFAULT_PRODUCTS = [
     ],
     ingredients: 'Premium Coffee Extract, Fine Cocoa Butter, Roasted Bean Essence, Cane Sugar, Natural Caramel Color, Lecithin.',
     stock: 120
-=======
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600&auto=format&fit=crop', // High quality mockup representation
-    description: 'Experience the perfect blend of dark, rich espresso coffee candy in a premium package. Perfectly pocket-sized and individually wrapped to lock in that fresh-brewed flavor.',
-    benefits: [
-      'Made from Real Espresso Extract',
-      'Low Sugar & Keto Friendly',
-      'Individually Sealed for Ultimate Freshness',
-      'Instant Energy & Alertness On-The-Go'
-    ],
-    ingredients: 'Real Coffee Extract, Natural Stevia Sweetener, Plant-Based Creamer, Cocoa Powder, Organic Coffee Oils.',
-    stock: 120
-  },
-  {
-    id: 'prod_2',
-    name: 'Cappuccino Cream Bites',
-    price: 449,
-    mrp: 550,
-    rating: 4.88,
-    reviewsCount: 185,
-    image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600&auto=format&fit=crop',
-    description: 'A creamy, velvety cappuccino center wrapped in a sweet candy shell. Perfectly mimics your favorite cafe milk coffee with notes of vanilla and foam.',
-    benefits: [
-      'Velvety Milk & Coffee Balance',
-      'Naturally Sweetened with Stevia',
-      'Gluten-Free & Soy-Free',
-      'Perfect Afternoon Sweet Tooth Cure'
-    ],
-    ingredients: 'Espresso Solids, Milk Solids, Pure Cream, Butter, Maltitol Sweetener, Natural Vanilla Extract.',
-    stock: 85
-  },
-  {
-    id: 'prod_3',
-    name: 'Espresso Dark Roast Shots',
-    price: 499,
-    mrp: 600,
-    rating: 4.98,
-    reviewsCount: 320,
-    image: 'https://images.unsplash.com/photo-151097252790b-a63880a49711?q=80&w=600&auto=format&fit=crop',
-    description: 'For the hardcore coffee lovers. High-caffeine intensive espresso shots that melt in your mouth, offering instant alertness and raw dark roast intensity.',
-    benefits: [
-      'High Caffeine (Equivalent to 1 Espresso Shot)',
-      'Sugar-Free & Low Calorie',
-      'Rich in Natural Coffee Antioxidants',
-      'Pre-workout & Midnight Study Essential'
-    ],
-    ingredients: 'Concentrated Espresso Extract, Natural Caffeine Extract, Raw Cocoa Powder, Stevia Leaf Extract.',
-    stock: 54
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
   }
 ];
 
@@ -95,11 +42,7 @@ const DEFAULT_ORDERS = [
     state: 'Uttar Pradesh',
     pincode: '201301',
     items: [
-<<<<<<< HEAD
       { id: 'prod_1', name: 'Premium Candy Box', quantity: 2, price: 399 }
-=======
-      { id: 'prod_1', name: 'Coffee Candy Premium Box', quantity: 2, price: 399 }
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
     ],
     subtotal: 798,
     tax: 40,
@@ -118,21 +61,12 @@ const DEFAULT_ORDERS = [
     state: 'Karnataka',
     pincode: '560001',
     items: [
-<<<<<<< HEAD
       { id: 'prod_1', name: 'Premium Candy Box', quantity: 1, price: 399 }
     ],
     subtotal: 399,
     tax: 20,
     shipping: 40,
     total: 459,
-=======
-      { id: 'prod_2', name: 'Cappuccino Cream Bites', quantity: 1, price: 449 }
-    ],
-    subtotal: 449,
-    tax: 22,
-    shipping: 40,
-    total: 511,
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
     status: 'Shipped',
     createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString()
   }

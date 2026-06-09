@@ -202,11 +202,7 @@ export default function AdminProducts() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-<<<<<<< HEAD
                   placeholder="e.g. Premium Candy Box"
-=======
-                  placeholder="e.g. Mocha Cream Squares"
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
                   className="w-full bg-brand-bg border border-accent/30 rounded-xl py-3 px-4 text-brand-text focus:outline-none focus:ring-1 focus:ring-primary font-bold"
                   required
                 />
@@ -288,11 +284,7 @@ export default function AdminProducts() {
                   type="text"
                   value={ingredients}
                   onChange={(e) => setIngredients(e.target.value)}
-<<<<<<< HEAD
                   placeholder="Natural fruit extracts, cane sugar, pectin..."
-=======
-                  placeholder="Real Coffee extracts, Plant Creamer, Stevia..."
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
                   className="w-full bg-brand-bg border border-accent/30 rounded-xl py-3 px-4 text-brand-text focus:outline-none focus:ring-1 focus:ring-primary font-medium"
                 />
               </div>

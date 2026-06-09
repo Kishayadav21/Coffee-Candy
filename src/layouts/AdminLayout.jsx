@@ -44,11 +44,7 @@ export default function AdminLayout() {
               Admin Portal
             </span>
             <span className="text-[10px] text-white/50 font-bold uppercase tracking-wider">
-<<<<<<< HEAD
               Candy Store Admin
-=======
-              Coffee Candy E-Com
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
             </span>
           </div>
 

@@ -1,9 +1,6 @@
 import React from 'react';
 import { useCart } from '../context/CartContext';
-<<<<<<< HEAD
 import { useAuth } from '../context/AuthContext';
-=======
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
 import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, Plus, Minus, ArrowRight, ShoppingBag, ChevronLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -18,10 +15,7 @@ export default function Cart() {
     taxAmount,
     grandTotal
   } = useCart();
-<<<<<<< HEAD
   const { isAuthenticated, openAuthModal } = useAuth();
-=======
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
   const navigate = useNavigate();
 
   return (
@@ -40,21 +34,13 @@ export default function Cart() {
           </div>
           <h2 className="font-serif text-2xl font-bold text-primary">Your cart is empty</h2>
           <p className="text-secondary text-sm max-w-sm">
-<<<<<<< HEAD
             Looks like you haven't added any delicious Candies to your bag yet. Let's find your favorite!
-=======
-            Looks like you haven't added any delicious Coffee Candies to your bag yet. Let's find your flavor!
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
           </p>
           <Link
             to="/"
             className="bg-primary hover:bg-secondary text-white px-8 py-3.5 rounded-2xl font-bold text-sm shadow-md transition-colors"
           >
-<<<<<<< HEAD
             Explore Premium Candies
-=======
-            Explore Coffee Candies
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
           </Link>
         </div>
       ) : (
@@ -154,7 +140,6 @@ export default function Cart() {
             </div>
 
             <button
-<<<<<<< HEAD
               onClick={() => {
                 if (!isAuthenticated) {
                   openAuthModal(() => {
@@ -164,9 +149,6 @@ export default function Cart() {
                   navigate('/checkout');
                 }
               }}
-=======
-              onClick={() => navigate('/checkout')}
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
               className="w-full bg-primary hover:bg-secondary text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 transition-all hover:shadow-secondary/20 group text-sm"
             >
               Proceed To Checkout

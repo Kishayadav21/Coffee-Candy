@@ -22,25 +22,17 @@ export const CartProvider = ({ children }) => {
   }, [cartItems]);
 
   const addToCart = (product, quantity = 1) => {
-<<<<<<< HEAD
     let isExisting = false;
     setCartItems((prevItems) => {
       const existing = prevItems.find((item) => item.id === product.id);
       if (existing) {
         isExisting = true;
-=======
-    setCartItems((prevItems) => {
-      const existing = prevItems.find((item) => item.id === product.id);
-      if (existing) {
-        showToast(`Updated quantity of ${product.name} in cart.`, 'success');
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
         return prevItems.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + quantity }
             : item
         );
       }
-<<<<<<< HEAD
       return [...prevItems, { ...product, quantity }];
     });
 
@@ -49,11 +41,6 @@ export const CartProvider = ({ children }) => {
     } else {
       showToast(`${product.name} added to cart.`, 'success');
     }
-=======
-      showToast(`${product.name} added to cart.`, 'success');
-      return [...prevItems, { ...product, quantity }];
-    });
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
   };
 
   const updateQuantity = (id, quantity) => {
@@ -69,7 +56,6 @@ export const CartProvider = ({ children }) => {
   };
 
   const removeFromCart = (id) => {
-<<<<<<< HEAD
     // Find the item to name it in the toast, outside the updater callback
     const itemToRemove = cartItems.find((i) => i.id === id);
     
@@ -80,15 +66,6 @@ export const CartProvider = ({ children }) => {
     if (itemToRemove) {
       showToast(`${itemToRemove.name} removed from cart.`, 'info');
     }
-=======
-    setCartItems((prevItems) => {
-      const item = prevItems.find((i) => i.id === id);
-      if (item) {
-        showToast(`${item.name} removed from cart.`, 'info');
-      }
-      return prevItems.filter((i) => i.id !== id);
-    });
->>>>>>> f8491af964fb442eb28621c5abe9cd1992c023c4
   };
 
   const clearCart = () => {
