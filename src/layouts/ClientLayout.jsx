@@ -2,17 +2,28 @@ import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
-import { ShoppingBag, User, LogOut, Menu, X, Landmark, Compass } from 'lucide-react';
+import { useOrders } from '../context/OrderContext';
+import { ShoppingBag, User, LogOut, Menu, X, Landmark, Compass, ShoppingCart } from 'lucide-react';
 import AuthModal from '../components/AuthModal';
 import CartDrawer from '../components/CartDrawer';
 
 export default function ClientLayout() {
   const { user, isAuthenticated, logout, openAuthModal } = useAuth();
-  const { cartCount, setIsCartOpen } = useCart();
+  const { cartCount, setIsCartOpen, addToCart } = useCart();
+  const { products } = useOrders();
   const navigate = useNavigate();
   const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const flagshipProduct = products?.find(p => p.id === 'prod_1') || products?.[0];
+
+  const handleQuickBuy = () => {
+    if (flagshipProduct) {
+      addToCart(flagshipProduct, 1);
+      setIsCartOpen(true);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,56 +50,65 @@ export default function ClientLayout() {
     <div className="min-h-screen bg-brand-bg text-brand-text flex flex-col font-sans">
       {/* Sticky Header */}
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-smooth ${
-          isScrolled || location.pathname !== '/'
-            ? 'glass-nav py-4 shadow-lg' 
-            : 'bg-transparent py-6'
-        }`}
+        className={`fixed top-0 inset-x-0 z-40 transition-smooth ${isScrolled || location.pathname !== '/'
+            ? 'glass-nav py-3 shadow-lg'
+            : 'bg-transparent py-5'
+          }`}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between w-full">
-          {/* Left Side: Logo & Navigation */}
-          <div className="flex items-center gap-10">
-            <Link to="/" className="flex items-center gap-2 group shrink-0">
-              <span className="font-serif text-2xl font-extrabold tracking-wider text-white transition-colors group-hover:text-accent uppercase">
-                Coffee Candy
-              </span>
-            </Link>
-            
-            <nav className="hidden md:flex items-center gap-8">
-              <button
-                onClick={() => handleNavClick('hero')}
-                className="text-white/80 hover:text-accent font-semibold text-sm transition-colors cursor-pointer"
-              >
-                Home
-              </button>
-              <button
-                onClick={() => handleNavClick('benefits')}
-                className="text-white/80 hover:text-accent font-semibold text-sm transition-colors cursor-pointer"
-              >
-                Products
-              </button>
-              <button
-                onClick={() => handleNavClick('faq')}
-                className="text-white/80 hover:text-accent font-semibold text-sm transition-colors cursor-pointer"
-              >
-                FAQ
-              </button>
-            </nav>
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-3 items-center w-full">
+          {/* 1. Left Side: Navigation Links */}
+          <nav className="hidden md:flex items-center gap-8 justify-start">
+            <button
+              onClick={() => handleNavClick('hero')}
+              className="text-white/85 hover:text-accent font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+            >
+              Home
+            </button>
+            <button
+              onClick={() => handleNavClick('benefits')}
+              className="text-white/85 hover:text-accent font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+            >
+              Benefits
+            </button>
+            <button
+              onClick={() => handleNavClick('faq')}
+              className="text-white/85 hover:text-accent font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+            >
+              FAQ
+            </button>
+          </nav>
+
+          {/* Mobile spacer for symmetry */}
+          <div className="flex md:hidden justify-start">
+            {/* Left side empty on mobile for centering the logo */}
           </div>
 
-          {/* Right Side: Controls */}
-          <div className="hidden md:flex items-center gap-6">
-            <Link
-              to="/track-order"
-              className="text-white hover:text-accent font-semibold text-sm border border-white/20 hover:border-accent/50 px-4 py-2 rounded-xl transition-all"
-            >
-              Order Track
+          {/* 2. Center Side: Stacked Logo */}
+          <div className="flex justify-center">
+            <Link to="/" className="flex flex-col items-center justify-center group leading-none text-center select-none w-full">
+              <span className="block w-full text-center font-sans text-base font-bold tracking-normal text-white transition-colors group-hover:text-accent uppercase leading-none m-0 p-0">
+                Coffee
+              </span>
+              <span className="block w-full text-center font-sans text-base font-bold tracking-normal text-white transition-colors group-hover:text-accent uppercase leading-none mt-0.5 p-0">
+                Candy
+              </span>
             </Link>
+          </div>
+
+          {/* 3. Right Side: Controls */}
+          <div className="hidden md:flex items-center gap-5 justify-end">
+            <button
+              onClick={handleQuickBuy}
+              className="bg-accent hover:bg-white hover:text-primary text-primary px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-widest transition-all shadow-md hover:scale-[1.03] flex items-center gap-2 cursor-pointer"
+            >
+              Buy Now
+              <ShoppingCart className="w-4 h-4 shrink-0" />
+            </button>
 
             {/* Cart Button */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2.5 rounded-xl hover:bg-white/10 text-white transition-colors cursor-pointer"
+              className="relative p-2.5 rounded-full hover:bg-white/10 text-white transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
@@ -99,14 +119,13 @@ export default function ClientLayout() {
             </button>
 
             {/* Profile & Auth Group */}
-            <div className="flex items-center gap-3">
-              {/* Profile Icon (Rounded Square, not circular) */}
-              <div 
-                className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 aspect-square transition-all ${
-                  isAuthenticated 
-                    ? 'border-accent bg-accent/20 text-accent font-bold shadow-md' 
+            <div className="flex items-center gap-2.5">
+              {/* Profile Icon */}
+              <div
+                className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 aspect-square transition-all ${isAuthenticated
+                    ? 'border-accent bg-accent/20 text-accent font-bold shadow-md'
                     : 'border-white/20 bg-white/5 text-white/40'
-                }`}
+                  }`}
                 title={isAuthenticated ? user?.name : 'Guest Profile'}
               >
                 {isAuthenticated ? (
@@ -124,14 +143,14 @@ export default function ClientLayout() {
                   {user?.role === 'admin' && (
                     <Link
                       to="/admin"
-                      className="bg-accent hover:bg-white text-primary font-bold text-xs uppercase tracking-wider px-3.5 py-2 rounded-xl transition-all shadow-md"
+                      className="bg-accent hover:bg-white text-primary font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-xl transition-all shadow-md"
                     >
                       Admin
                     </Link>
                   )}
                   <button
                     onClick={logout}
-                    className="border border-red-500/30 hover:border-red-500 hover:bg-red-500/10 text-red-400 px-4 py-2 rounded-xl font-bold text-sm transition-all cursor-pointer"
+                    className="border border-red-500/30 hover:border-red-500 hover:bg-red-500/10 text-red-400 px-3.5 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer"
                   >
                     Logout
                   </button>
@@ -139,7 +158,7 @@ export default function ClientLayout() {
               ) : (
                 <button
                   onClick={() => openAuthModal()}
-                  className="bg-accent hover:bg-white hover:text-primary text-primary px-5 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all cursor-pointer"
+                  className="bg-accent hover:bg-white hover:text-primary text-primary px-4 py-2 rounded-xl font-bold text-xs shadow-md transition-all cursor-pointer"
                 >
                   Login
                 </button>
@@ -147,15 +166,15 @@ export default function ClientLayout() {
             </div>
           </div>
 
-          {/* Mobile Controls */}
-          <div className="flex items-center gap-3 md:hidden">
+          {/* Mobile Controls (Hamburger & Cart) */}
+          <div className="flex items-center gap-2 justify-end md:hidden">
             <button
               onClick={() => setIsCartOpen(true)}
               className="relative p-2 rounded-xl hover:bg-white/10 text-white transition-colors cursor-pointer"
             >
-              <ShoppingBag className="w-5 h-5" />
+              <ShoppingBag className="w-5.5 h-5.5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-accent text-primary text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 bg-accent text-primary text-[10px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -174,12 +193,11 @@ export default function ClientLayout() {
           <div className="md:hidden glass-nav absolute top-full inset-x-0 py-6 px-6 space-y-4 border-t border-white/10 shadow-xl">
             {/* Mobile Profile View */}
             <div className="flex items-center gap-3 pb-3 border-b border-white/10">
-              <div 
-                className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 aspect-square ${
-                  isAuthenticated 
-                    ? 'border-accent bg-accent/20 text-accent font-bold' 
+              <div
+                className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 aspect-square ${isAuthenticated
+                    ? 'border-accent bg-accent/20 text-accent font-bold'
                     : 'border-white/20 bg-white/5 text-white/40'
-                }`}
+                  }`}
               >
                 {isAuthenticated ? (
                   <span className="text-xs uppercase">
@@ -212,7 +230,7 @@ export default function ClientLayout() {
             >
               FAQ
             </button>
-            
+
             <div className="border-t border-white/10 my-4 pt-4 flex flex-col gap-3">
               <Link
                 to="/track-order"
@@ -268,8 +286,15 @@ export default function ClientLayout() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand Info */}
           <div className="space-y-4">
-            <h3 className="font-serif text-2xl font-bold text-accent">Coffee Candy</h3>
-            <p className="text-white/60 text-sm max-w-xs leading-relaxed">
+            <div className="flex flex-col items-start leading-none select-none">
+              <span className="font-sans text-2xl font-black tracking-[0.2em] text-accent uppercase">
+                Coffee
+              </span>
+              <span className="font-sans text-[11px] font-bold tracking-[0.3em] text-white/90 uppercase mt-1">
+                Candy
+              </span>
+            </div>
+            <p className="text-white/60 text-sm max-w-xs leading-relaxed mt-3 font-light">
               Experience the authentic flavor of premium coffee delights anytime, anywhere. Pocket-sized luxury candies.
             </p>
           </div>

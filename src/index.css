@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 @import "tailwindcss";
 
@@ -6,11 +6,12 @@
   --color-primary: #2B140A;
   --color-secondary: #5B2E17;
   --color-accent: #D6B08C;
-  --color-brand-bg: #F7F3EF;
-  --color-brand-text: #1A1A1A;
+  --color-brand-bg: #FFFDF9;
+  --color-brand-text: #2B140A;
+  --color-brand-tan: #F0E5D8;
   
-  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Inter', system-ui, -apple-system, sans-serif;
   
   --radius-2xl: 16px;
   --radius-3xl: 24px;
@@ -21,9 +22,9 @@ html {
 }
 
 body {
-  background-color: #F7F3EF;
-  color: #1A1A1A;
-  font-family: 'Outfit', system-ui, sans-serif;
+  background-color: #FFFDF9;
+  color: #2B140A;
+  font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
 }
 
